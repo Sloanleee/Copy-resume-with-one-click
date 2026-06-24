@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>一键复制简历</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #dedede;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .information-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            margin-bottom: 20px;
+            display: grid;
+            /* grid-template-columns: 30% 70%; */
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: auto auto auto;
+            gap: 10px;
+        }
+
+        .edu-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            margin-bottom: 20px;
+            display: grid;
+            /* grid-template-columns: 30% 70%; */
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: auto auto auto;
+            gap: 10px;
+        }
+
+        .project-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: 30% 70%;
+            /* grid-template-columns: 1fr 1fr; */
+            grid-template-rows: auto auto;
+            gap: 10px;
+        }
+
+        .rewards-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: 30% 70%;
+            /* grid-template-columns: 1fr 1fr; */
+            grid-template-rows: auto auto;
+            gap: 10px;
+        }
+
+        .work-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            margin-bottom: 20px;
+            display: grid;
+            /* grid-template-columns: 30% 70%; */
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: auto auto auto;
+            gap: 10px;
+        }
+
+        .cell {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            min-height: 60px;
+            overflow-wrap: break-word;
+        }
+
+        .cell:hover {
+            background-color: #f5f5f5;
+        }
+
+        .cell-title {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .copied {
+            color: green;
+            font-size: 12px;
+            position: absolute;
+            right: 8px;
+            bottom: 4px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+
+        .copied.show {
+            opacity: 1;
+        }
+
+        .navbar {
+            position: fixed;
+            /* 固定在顶部 */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            /* 高度固定 */
+            background-color: #144b86;
+            color: rgb(255, 255, 255);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* 横向居中 */
+            padding: 0 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .navbar a {
+            color: #fff;
+            /* 左右间距 */
+            margin: 0 20px;
+            text-decoration: none;
+        }
+
+        .content {
+            padding-top: 70px;
+            /* 给导航栏高度 + 间距，避免遮挡 */
+        }
+    </style>
+</head>
+
+
+<body>
+    <nav class="navbar">
+        <a href="#baseInformation" style="color:#fff; margin-right:20px; text-decoration:none;">基本信息</a>
+        <a href="#educataion" style="color:#fff; margin-right:20px; text-decoration:none;">教育经历</a>
+        <a href="#projects" style="color:#fff; margin-right:20px; text-decoration:none;">项目经历</a>
+        <a href="#competitions" style="color:#fff; margin-right:20px; text-decoration:none;">获奖情况</a>
+        <a href="#papers" style="color:#fff; margin-right:20px; text-decoration:none;">科研论文</a>
+        <a href="#family" style="color:#fff; margin-right:20px; text-decoration:none;">家庭情况</a>
+        <a href="#workExp" style="color:#fff; margin-right:20px; text-decoration:none;">实习经历</a>
+    </nav>
+
+    <div class="content">
+        <h2 id="baseInformation">基本信息</h2>
+        <div class="information-card">
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">姓名</div>
+                <div class="cell-content">
+                    XXX
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">电话</div>
+                <div class="cell-content">
+                    1333333333
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">163邮箱</div>
+                <div class="cell-content">XXX@163.com</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">身份证</div>
+                <div class="cell-content">XXXXX</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">通讯地址</div>
+                <div class="cell-content">XXXXX</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">QQ号码</div>
+                <div class="cell-content">xx</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">体重</div>
+                <div class="cell-content">XX</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">身高</div>
+                <div class="cell-content">xx</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)" style="grid-column: 1 / span 3;">
+                <div class="cell-title"> 评价</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+        </div>
+
+        <h2 id="educataion">教育经历</h2>
+        <div class="edu-card">
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">博士</div>
+                <div class="cell-content">xx</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">学院</div>
+                <div class="cell-content">xxx</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">实验室</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">专业</div>
+                <div class="cell-content">xx</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">研究方向</div>
+                <div class="cell-content">xx</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">GPA</div>
+                <div class="cell-content">xxxxxxxxxxx</div>
+                <span class="copied">已复制!</span>
+            </div>
+        </div>
+                <div class="edu-card">
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">硕士</div>
+                <div class="cell-content">xx</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">学院</div>
+                <div class="cell-content">xx</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">实验室</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">专业</div>
+                <div class="cell-content">xx</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">研究方向</div>
+                <div class="cell-content">xx</div>
+                <span class="copied">已复制!</span>
+            </div> 
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">GPA</div>
+                <div class="cell-content">xxxxxxxxxxx</div>
+                <span class="copied">已复制!</span>
+            </div>
+        </div>
+                <div class="edu-card">
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">本科</div>
+                <div class="cell-content">xx</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">学院</div>
+                <div class="cell-content">xx</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">实验室</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">专业</div>
+                <div class="cell-content">xx</div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">GPA</div>
+                <div class="cell-content">xxxxxxxxxxx</div>
+                <span class="copied">已复制!</span>
+            </div>
+        </div>
+
+        <h2 id="projects">项目经历</h2>
+        <!-- 项目 1  开始 -->
+        <div class="project-card">
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">项目名称</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">时间段</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">项目描述</div>
+                <div class="cell-content">
+                    xx
+                                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">项目职责</div>
+                <div class="cell-content">
+                   x
+                                </div>
+                <span class="copied">已复制!</span>
+            </div>
+        </div>
+        <!-- 项目 1  结束 -->
+    
+
+        <h2 id="competitions">获奖情况</h2>
+
+        <!-- 奖励 1  开始 -->
+        <div class="rewards-card">
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">获奖时间</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">奖项名称</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+        </div>
+        <!-- 奖励 1  结束 -->
+         <!-- 奖励 2  开始 -->
+        <div class="rewards-card">
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">获奖时间</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">奖项名称</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+        </div>
+        <!-- 奖励 2  结束 -->
+
+         <h2 id="papers">科研论文</h2>
+
+        <!-- 论文 1  开始 -->
+        <div class="rewards-card">
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">影响因子</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">时间</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">论文名称</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">刊物名称</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+        </div>
+        <!-- 论文 1  结束 -->
+         
+
+        <h2 id="family">家庭情况</h2>
+        <div class="work-card">
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">姓名</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">关系</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">工作部门</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">工作岗位</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">电话</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">政治面貌</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">身份证号</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+        </div>
+
+
+        <h2 id="workExp">实习经历</h2>
+        <div class="work-card">
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">公司名称</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">工作部门</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">工作岗位</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">工作时间</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">企业导师</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+            <div class="cell" onclick="copyText(this)">
+                <div class="cell-title">联系电话</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+
+            <div class="cell" onclick="copyText(this)" style="grid-column: 1 / span 3;">
+                <div class="cell-title">主要经历</div>
+                <div class="cell-content">
+                    xx
+                </div>
+                <span class="copied">已复制!</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyText(cell) {
+            const contentDiv = cell.querySelector('.cell-content');
+            if (!contentDiv) return;
+            const text = contentDiv.innerText.trim();
+            navigator.clipboard.writeText(text).then(() => {
+                const span = cell.querySelector('.copied');
+                span.classList.add('show');
+                setTimeout(() => { span.classList.remove('show'); }, 1000);
+            });
+        }
+    </script>
+
+</body>
+
+</html>
